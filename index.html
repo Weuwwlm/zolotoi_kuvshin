@@ -1,650 +1,272 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#982b30">
-<title>The Lucky 7 Cafe | Shelbyville, Indiana</title>
-<meta name="description" content="Visit The Lucky 7 Cafe in Shelbyville, Indiana for classic American comfort food, breakfast and lunch.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Rye&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#282016">
+<title>Золотой кувшин — бронирование</title>
 <style>
 :root {
-  --red:#982b30;
-  --darkred:#6f171e;
-  --cream:#fff8e9;
-  --gold:#d9a84e;
-  --ink:#25201c;
-  --muted:#746b60;
-  --white:#fffdf8;
+  --ink: #29231d;
+  --ink-soft: #54493b;
+  --muted: #817565;
+  --paper: #f3efe7;
+  --surface: #fffefa;
+  --line: #d8cdbb;
+  --gold: #b48a3b;
+  --gold-dark: #8d6726;
+  --gold-pale: #f3ead7;
+  --dark: #29231d;
+  --dark-2: #3a3025;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
-a{text-decoration:none;color:inherit}
-button{font-family:inherit;cursor:pointer}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 74px; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+.top-pattern { height: 3px; background: var(--gold); }
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  color: #f5f0e7; background: var(--dark);
+  border-bottom: 1px solid rgba(180,138,59,.55);
+}
+.header-inner {
+  width: min(1120px, 100%); margin: 0 auto; padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.jug { width: 35px; height: 35px; flex: 0 0 auto; }
+.brand-name {
+  display: block; color: #e3c27b; font-family: Georgia, 'Times New Roman', serif;
+  font-size: 20px; font-weight: 700; line-height: 1.05; letter-spacing: .025em;
+  white-space: nowrap;
+}
+.brand-sub { display: block; margin-top: 3px; color: #d2c4ac; font-size: 9px; letter-spacing: .11em; text-transform: uppercase; }
+.nav { display: flex; align-items: center; gap: 21px; color: #eee6d9; font-size: 11px; font-weight: 700; letter-spacing: .045em; text-transform: uppercase; }
+.nav a { padding: 7px 0; border-bottom: 1px solid transparent; }
+.nav a:hover { color: #e3c27b; border-color: var(--gold); }
+.phone { color: #e3c27b; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.hero { width: min(1120px, 100%); margin: 0 auto; padding: 18px 22px 0; }
+.hero-box {
+  position: relative; min-height: 250px; overflow: hidden;
+  background: #403326 url('https://static.tildacdn.com/tild3966-6435-4433-a335-306536363130/photo.png') center 53% / cover no-repeat;
+}
+.hero-box::before { content: ''; position: absolute; inset: 0; background: rgba(25,19,14,.56); }
+.hero-copy { position: relative; z-index: 1; width: min(680px, 100%); padding: 38px 42px; color: #fffaf0; }
+.eyebrow { margin-bottom: 9px; color: #e3c27b; font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+.hero h1 { margin: 0 0 10px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(30px, 4.5vw, 43px); font-weight: 600; line-height: 1.12; }
+.hero p { max-width: 510px; margin: 0 0 18px; color: #eee6d9; font-size: 14px; }
+.actions { display: flex; flex-wrap: wrap; gap: 9px; }
+.btn {
+  display: inline-flex; min-height: 43px; align-items: center; justify-content: center; gap: 7px;
+  padding: 10px 16px; border: 1px solid var(--gold); border-radius: 2px;
+  color: #2b241b; background: #d6b46d; font-size: 11px; font-weight: 700;
+  letter-spacing: .035em; text-transform: uppercase; transition: background .15s, border-color .15s;
+}
+.btn:hover { background: #e2c783; border-color: #e2c783; }
+.btn-outline { color: #f8f2e7; background: transparent; border-color: rgba(239,222,184,.75); }
+.btn-outline:hover { color: #fff; background: rgba(255,255,255,.09); border-color: #fff; }
+.section { width: min(900px, 100%); margin: 0 auto; padding: 36px 22px 44px; }
+.section-head { margin-bottom: 18px; text-align: center; }
+.kicker { color: var(--gold-dark); font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.section-head h2 { margin: 6px 0 7px; color: #392f25; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(25px, 3.8vw, 33px); font-weight: 600; line-height: 1.16; }
+.section-head p { max-width: 600px; margin: 0 auto; color: var(--muted); font-size: 13px; }
+.booking-shell { overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
+.switcher { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0; border-bottom: 1px solid var(--line); background: #f0ece4; }
+.switcher button {
+  min-width: 0; min-height: 50px; padding: 12px 10px; border: 0; border-bottom: 2px solid transparent;
+  color: #655847; background: transparent; font-size: 12px; font-weight: 700;
+}
+.switcher button + button { border-left: 1px solid var(--line); }
+.switcher button[aria-selected="true"] { color: #30271d; background: var(--surface); border-bottom-color: var(--gold); }
+.form-content { padding: 23px 26px 24px; }
+.form-intro { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+.form-intro h3 { margin: 0 0 4px; color: #3a3025; font-family: Georgia, 'Times New Roman', serif; font-size: 22px; font-weight: 600; }
+.form-intro p { margin: 0; color: var(--muted); font-size: 12px; }
+.step-label { flex: 0 0 auto; padding: 5px 8px; border: 1px solid var(--line); color: #79613b; background: #f8f4ec; font-size: 9px; font-weight: 700; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 13px 15px; }
+.field { min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+label, .field-label { display: block; margin-bottom: 6px; color: #4a3e30; font-size: 12px; font-weight: 700; }
+.input, select, textarea {
+  display: block; width: 100%; min-width: 0; max-width: 100%; min-height: 45px;
+  padding: 10px 11px; border: 1px solid #cfc4b2; border-radius: 2px;
+  color: var(--ink); background: #fff; font-family: Arial, Helvetica, sans-serif; font-size: 14px;
+  outline: none; box-sizing: border-box;
+}
+.input:focus, select:focus, textarea:focus { border-color: var(--gold-dark); box-shadow: 0 0 0 2px rgba(180,138,59,.12); }
+input[type="date"] { width: 100%; min-width: 0; max-width: 100%; padding-right: 5px; font-size: 13px; }
+input[type="number"] { font-variant-numeric: tabular-nums; }
+textarea { min-height: 76px; resize: vertical; }
+.choice-row { display: flex; flex-wrap: wrap; gap: 7px; }
+.choice { min-height: 36px; padding: 8px 11px; border: 1px solid #d5c9b8; border-radius: 2px; color: #5d4f3d; background: #fff; font-size: 11px; font-weight: 600; }
+.choice:hover, .choice.active { color: #2e261d; background: #f1e8d7; border-color: var(--gold-dark); }
+.field-help { margin: 5px 0 0; color: var(--muted); font-size: 10px; }
+.divider { height: 1px; margin: 18px 0; background: var(--line); }
+.contacts-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.submit-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 16px; }
+.submit-row .btn { min-width: 195px; }
+.secure-note { max-width: 330px; color: var(--muted); font-size: 10px; }
+.consent { margin: 8px 0 0; color: #8b8072; font-size: 10px; }
+.success { display: none; margin-top: 12px; padding: 12px; border: 1px solid #c7d4be; color: #40583b; background: #f0f4eb; font-size: 12px; }
+.success.show { display: block; }
+.footer { padding: 24px 22px; color: #eee6d9; background: var(--dark); border-top: 2px solid var(--gold); }
+.footer-inner { display: flex; width: min(900px,100%); margin: 0 auto; align-items: center; justify-content: space-between; gap: 15px; }
+.footer .brand-name { font-family: Georgia, 'Times New Roman', serif; font-size: 18px; }
+.footer small { color: #c9bda9; font-size: 10px; }
+.footer a { color: #e3c27b; font-size: 12px; font-weight: 700; }
+.mobile-bar { display: none; }
+[hidden] { display: none !important; }
+@media (max-width: 760px) {
+  html { scroll-padding-top: 60px; }
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .header-inner { min-height: 56px; padding: 8px 12px; gap: 9px; }
+  .nav { display: none; }
+  .jug { width: 30px; height: 30px; }
+  .brand { gap: 7px; }
+  .brand-name { font-size: 17px; }
+  .brand-sub { font-size: 7px; letter-spacing: .08em; }
+  .phone { font-size: 11px; }
+  .hero { padding: 10px 10px 0; }
+  .hero-box { min-height: 220px; background-position: center; }
+  .hero-copy { padding: 28px 20px; }
+  .hero h1 { font-size: 31px; }
+  .hero p { font-size: 12px; line-height: 1.45; }
+  .actions { display: grid; grid-template-columns: 1fr; gap: 7px; max-width: 250px; }
+  .actions .btn { width: 100%; min-height: 42px; }
+  .section { padding: 27px 10px 30px; }
+  .section-head { margin-bottom: 13px; }
+  .section-head h2 { font-size: 25px; }
+  .section-head p { font-size: 11px; }
+  .switcher button { min-height: 46px; padding: 10px 6px; font-size: 10px; }
+  .form-content { padding: 15px 12px 16px; }
+  .form-intro { display: block; margin-bottom: 12px; }
+  .form-intro h3 { font-size: 20px; }
+  .form-intro p { margin-top: 3px; font-size: 10px; }
+  .step-label { display: inline-block; margin-top: 7px; }
+  .grid, .contacts-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px 8px; }
+  .field { min-width: 0; max-width: 100%; }
+  .field.full { grid-column: 1 / -1; }
+  .field label, .field-label { min-height: 2.3em; margin-bottom: 5px; font-size: 10px; line-height: 1.25; }
+  .input, select, textarea { min-height: 43px; padding: 8px 7px; font-size: 13px; }
+  input[type="date"] { min-width: 0; width: 100%; max-width: 100%; padding-left: 4px; padding-right: 2px; font-size: 11px; }
+  .choice-row { gap: 5px; }
+  .choice { min-height: 33px; padding: 7px 8px; font-size: 10px; }
+  .divider { margin: 13px 0; }
+  .submit-row { display: block; margin-top: 12px; }
+  .secure-note { display: none; }
+  .submit-row .btn { width: 100%; min-width: 0; min-height: 45px; font-size: 11px; }
+  .consent { font-size: 9px; line-height: 1.35; }
+  .footer { padding: 20px 14px 24px; }
+  .footer-inner { display: block; }
+  .footer-inner > div + div { margin-top: 8px; }
+  .mobile-bar {
+    position: fixed; z-index: 50; left: 0; right: 0; bottom: 0;
+    display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px;
+    padding: 5px 8px calc(5px + env(safe-area-inset-bottom));
+    border-top: 1px solid #9c7a3d; background: rgba(41,35,29,.98);
+  }
+  .mobile-bar a { display: flex; min-width: 0; min-height: 49px; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #eee6d9; font-size: 10px; font-weight: 700; }
+  .mobile-bar a svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .mobile-bar a.active { color: #e3c27b; }
+}
+@media (max-width: 360px) {
+  .header-inner { padding-left: 9px; padding-right: 9px; }
+  .brand-name { font-size: 15px; }
+  .phone { font-size: 10px; }
+  .form-content { padding-left: 9px; padding-right: 9px; }
+  .grid, .contacts-grid { column-gap: 6px; }
+  .field label, .field-label { font-size: 9px; }
+  input[type="date"] { font-size: 10px; padding-left: 2px; }
+  .switcher button { font-size: 9px; }
+}
+@media (min-width: 761px) { .mobile-bar { display: none; } }
+</style>
 
-.topbar{
- background:var(--darkred);color:white;text-align:center;
- padding:9px;font-size:12px;letter-spacing:1.5px;font-weight:700
-}
-header{
- height:82px;display:flex;align-items:center;justify-content:space-between;
- padding:0 7%;background:var(--cream);position:sticky;top:0;
- z-index:20;box-shadow:0 2px 12px #00000012
-}
-.logo{display:flex;align-items:center;gap:11px}
-.logo-icon{
- width:49px;height:49px;border:2px solid var(--gold);
- border-radius:50%;background:var(--red);color:white;
- display:grid;place-items:center;font-family:'Rye';font-size:23px
-}
-.logo-text{font-family:'Rye';font-size:19px;line-height:1.2;color:var(--red)}
-.logo-text small{
- display:block;font-family:'DM Sans';font-size:9px;
- letter-spacing:3px;color:var(--ink);text-align:center;margin-top:3px
-}
-nav{display:flex;align-items:center;gap:20px;font-size:12px;font-weight:700}
-nav a:hover{color:var(--red)}
-.nav-cta,.btn{
- background:var(--red);color:white;padding:14px 20px;border:0;
- font-weight:800;font-size:11px;letter-spacing:1px;
- border-radius:3px;display:inline-block;transition:.2s
-}
-.nav-cta:hover,.btn:hover{background:var(--darkred);transform:translateY(-2px)}
-.btn-outline{
- display:inline-block;border:1px solid white;color:white;
- padding:13px 22px;margin-left:10px;font-size:12px;font-weight:800
-}
-.menu-toggle{display:none;background:none;border:0;font-size:27px}
-
-.hero{
- min-height:570px;position:relative;display:flex;align-items:center;
- color:white;
- background:linear-gradient(90deg,#17110eea 0%,#17110eb8 47%,#17110e18 100%),
- url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1800&q=85') center/cover
-}
-.hero-content{max-width:680px;padding:75px 8%}
-.eyebrow{font-size:11px;letter-spacing:3px;font-weight:800;color:var(--gold)}
-.hero h1{font-family:'Rye';font-size:clamp(42px,6vw,76px);line-height:1.12;margin:20px 0}
-.hero h1 span{color:var(--gold)}
-.hero p{font-size:16px;line-height:1.8;color:#f0e8dd;max-width:470px;margin-bottom:30px}
-.hero-stamp{
- position:absolute;right:9%;bottom:45px;width:120px;height:120px;
- border:2px dashed var(--gold);border-radius:50%;display:grid;
- place-items:center;text-align:center;color:var(--gold);
- font-family:'Rye';font-size:17px;transform:rotate(12deg);
- background:#17110e77
-}
-.strip{
- background:var(--red);color:white;display:flex;justify-content:center;
- gap:65px;flex-wrap:wrap;padding:18px 20px;
- font-size:11px;letter-spacing:1.5px;font-weight:800
-}
-.strip span:before{content:'✦';color:var(--gold);margin-right:10px}
-
-section{padding:85px 8%}
-.section-head{text-align:center;max-width:650px;margin:0 auto 45px}
-.section-head .eyebrow{color:var(--red)}
-.section-head h2{font-family:'Rye';font-size:clamp(29px,4vw,43px);margin:13px 0}
-.section-head p{color:var(--muted);line-height:1.7;font-size:14px}
-
-.story{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
-.story-img{height:440px;position:relative}
-.story-img img{width:100%;height:100%;object-fit:cover;border-radius:4px}
-.story-img:after{
- content:'';position:absolute;inset:15px -15px -15px 15px;
- border:2px solid var(--gold);z-index:-1
-}
-.story-copy h2{font-family:'Rye';font-size:38px;line-height:1.2}
-.story-copy p{color:var(--muted);font-size:14px;line-height:1.9}
-.signature{color:var(--red);font-family:'Playfair Display';font-weight:800;font-size:20px;margin-top:25px}
-
-.menu-section{background:#f3ead9}
-.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-
-/* ИСПРАВЛЕНИЕ: Добавлен Flexbox для выравнивания кнопок */
-.food-card{
- background:var(--white);border-radius:4px;overflow:hidden;
- box-shadow:0 5px 20px #39250c0d;transition:.25s;min-width:0;
- display: flex;
- flex-direction: column;
-}
-.food-card:hover{transform:translateY(-5px);box-shadow:0 12px 30px #39250c19}
-
-.food-card img {
- width: 100%;
- height: 300px; 
- object-fit: cover;
- object-position: center;
-}
-
-.food-info{
- padding:21px;
- display: flex;
- flex-direction: column;
- flex-grow: 1; /* Растягивает блок с текстом */
-}
-.food-info h3{font-family:'Playfair Display';font-size:20px;margin:0 0 8px}
-.food-info p{font-size:12px;line-height:1.7;color:var(--muted);} /* Убран min-height */
-
-.food-bottom{
- display:flex;justify-content:space-between;align-items:center;
- margin-top: auto; /* Прижимает кнопку к низу */
- padding-top: 17px;
-}
-.price{color:var(--red);font-weight:800;font-size:12px}
-.add-btn{background:var(--red);color:white;border:0;border-radius:3px;padding:10px 14px;font-size:11px;font-weight:800}
-.add-btn:hover{background:var(--darkred)}
-.menu-tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:32px}
-.tab{
- background:transparent;border:1px solid #d5c7b2;padding:11px 20px;
- font-size:11px;font-weight:800;letter-spacing:1px;color:var(--ink)
-}
-.tab.active,.tab:hover{background:var(--red);border-color:var(--red);color:white}
-.menu-note{text-align:center;font-size:11px;color:var(--muted);margin-top:25px}
-
-/* БЛОК SPECIAL БЕЗ ИЗОБРАЖЕНИЯ (ЦЕНТРИРОВАННЫЙ ТЕКСТ) */
-.special{
- background:var(--red);
- color:white;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- text-align:center;
- padding:70px 8%;
-}
-.special-copy{
- max-width: 700px;
- display:flex;
- flex-direction:column;
- align-items:center;
-}
-.special-copy .eyebrow{color:var(--gold)}
-.special-copy h2{font-family:'Rye';font-size:39px;line-height:1.2;margin:17px 0}
-.special-copy p{color:#f4dede;font-size:14px;line-height:1.8;margin-bottom:20px;}
-.special-copy .btn{background:var(--gold);color:var(--ink);}
-
-.reviews{background:var(--white)}
-.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.review{padding:28px;background:var(--cream);border-top:3px solid var(--gold);min-width:0}
-.stars{color:#d39b32;letter-spacing:3px}
-.review p{font-family:'Playfair Display';font-size:16px;line-height:1.7}
-.review small{font-weight:800;color:var(--red);font-size:11px}
-
-.visit{background:#f3ead9}
-.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px}
-.visit-card{padding:35px;background:var(--white);min-width:0}
-.visit-card h3{font-family:'Rye';font-size:25px}
-.visit-row{display:flex;gap:15px;padding:15px 0;border-bottom:1px solid #e9dfd0;font-size:13px}
-.visit-row b{min-width:95px;color:var(--red)}
-.visit-card p{font-size:13px;color:var(--muted);line-height:1.8}
-.contact-form{display:grid;gap:13px;margin-top:20px}
-.contact-form input,.contact-form select,.contact-form textarea{
- width:100%;min-width:0;padding:13px;border:1px solid #e4d9c9;
- background:#fffdf9;font-family:inherit;font-size:13px;border-radius:2px
-}
-.contact-form textarea{min-height:90px;resize:vertical}
-#guestDate{font-family:'DM Sans',sans-serif;color:var(--ink)}
-.form-status{font-size:12px;line-height:1.6;color:var(--red);font-weight:700}
-
-footer{background:#211a17;color:white;padding:50px 8% 20px}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
-footer h3{font-family:'Rye';color:var(--gold);font-size:22px}
-footer p,footer a{font-size:12px;color:#c9bdb1;line-height:2}
-footer a:hover{color:white}
-.copyright{border-top:1px solid #51443a;margin-top:35px;padding-top:20px;text-align:center;color:#8e8075;font-size:10px}
-
-.cart{
- position:fixed;right:20px;bottom:20px;z-index:30;
- background:var(--red);color:white;border:0;border-radius:50px;
- padding:15px 22px;box-shadow:0 5px 20px #0004;font-size:12px;font-weight:800
-}
-.cart-count{background:var(--gold);color:var(--ink);border-radius:50%;padding:4px 7px;margin-left:8px}
-.modal{display:none;position:fixed;inset:0;background:#0009;z-index:50;align-items:center;justify-content:center;padding:15px}
-.modal.open{display:flex}
-.modal-box{background:var(--cream);padding:30px;width:100%;max-width:500px;max-height:90vh;overflow:auto;border-radius:4px}
-.modal-head{display:flex;justify-content:space-between;align-items:center}
-.modal-head h2{font-family:'Rye'}
-.close{background:none;border:0;font-size:25px}
-.cart-line{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #ddd;gap:10px}
-.cart-line button{border:0;background:none;color:var(--red)}
-
-@media(max-width:800px){
- header{padding:0 5%;height:72px}
- .menu-toggle{display:block}
- nav{
-  display:none;position:absolute;top:72px;left:0;right:0;
-  background:var(--cream);padding:25px;flex-direction:column;
-  align-items:stretch;gap:20px;box-shadow:0 8px 12px #0002
- }
- nav.show{display:flex}
- .hero{min-height:550px;background-position:60% center}
- .hero-content{padding:65px 7%}
- .hero-stamp{display:none}
- section{padding:65px 6%}
- .story{grid-template-columns:1fr;gap:35px}
- .story-img{height:300px}
- .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- 
- .special{padding:50px 6%;}
- .special-copy h2{font-size:32px;}
- 
- .review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .visit-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .footer-grid{grid-template-columns:1fr 1fr}
-}
-
-@media(max-width:520px){
- .hero h1{font-size:43px}
- .hero p{font-size:14px}
- .strip{gap:15px 25px;font-size:9px}
-
- .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- 
- /* ИСПРАВЛЕНИЕ: Фото вписываются целиком и не обрезаются */
- .food-card img{height:150px; object-fit:contain; background-color:var(--white); padding:5px;}
- 
- /* ИСПРАВЛЕНИЕ: Последняя карточка (если она одна в ряду) растягивается на всю ширину */
- .food-card:last-child:nth-child(odd) {
-   grid-column: 1 / -1;
- }
- .food-card:last-child:nth-child(odd) img {
-   height: 220px; 
- }
-
- .food-info{padding:11px}
- .food-info h3{font-size:15px;line-height:1.3}
- .food-info p{font-size:11px;} /* Убран min-height */
- .food-bottom{flex-direction:column;align-items:flex-start;gap:9px}
- .add-btn{width:100%;padding:10px 5px}
-
- .review-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .review{padding:13px}
- .review p{font-size:13px}
- .review small{font-size:9px}
-
- .visit-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .visit-card{padding:13px}
- .visit-card h3{font-size:18px}
- .visit-row{flex-direction:column;gap:5px;font-size:11px}
- .contact-form{gap:10px}
- .contact-form input,.contact-form select,.contact-form textarea{font-size:11px;padding:10px 7px}
- .contact-form .btn{padding:12px 5px;font-size:10px}
- .footer-grid{grid-template-columns:1fr}
- .btn-outline{margin:12px 0 0}
+<style>
+@media (max-width:760px) {
+  #panel-table .grid, #panel-banquet .grid, .contacts-grid {
+    width:100%; max-width:100%; min-width:0;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  }
+  #panel-table .field, #panel-banquet .field, .contacts-grid .field {
+    min-width:0; max-width:100%; width:100%;
+  }
+  #panel-table input, #panel-banquet input, #panel-banquet select,
+  .contacts-grid input {
+    min-width:0; max-width:100%; width:100%; box-sizing:border-box;
+  }
+  #panel-table input[type=date], #panel-banquet input[type=date] {
+    -webkit-appearance:none; appearance:none;
+    padding-left:4px; padding-right:2px; font-size:11px;
+  }
+  #panel-table input[type=date]::-webkit-date-and-time-value,
+  #panel-banquet input[type=date]::-webkit-date-and-time-value {
+    width:100%; text-align:left; margin:0;
+  }
+  .booking-shell, .form-content { min-width:0; max-width:100%; }
 }
 </style>
 </head>
-
 <body>
-<div class="topbar">WELCOME TO YOUR HOMETOWN FAVORITE · SHELBYVILLE, INDIANA</div>
-
-<header>
- <a class="logo" href="#home">
-  <div class="logo-icon">7</div>
-  <div class="logo-text">THE LUCKY 7 CAFE<small>GOOD FOOD · GOOD TIMES</small></div>
- </a>
- <button class="menu-toggle" aria-label="Open navigation" onclick="document.querySelector('nav').classList.toggle('show')">☰</button>
- <nav>
-  <a href="#home">HOME</a>
-  <a href="#about">OUR STORY</a>
-  <a href="#menu">MENU</a>
-  <a href="#reviews">REVIEWS</a>
-  <a href="#visit">CONTACT</a>
-  <a href="#reservationForm">RESERVATIONS</a>
-  <a class="nav-cta" href="#menu">ORDER PICKUP ↗</a>
- </nav>
-</header>
-
-<main>
-<section class="hero" id="home">
- <div class="hero-content">
-  <div class="eyebrow">★ A LITTLE TASTE OF HOMETOWN HAPPINESS ★</div>
-  <h1>Good Food.<br><span>Lucky Moments.</span></h1>
-  <p>From hearty breakfasts to classic American comfort food, there's always something delicious waiting for you at The Lucky 7 Cafe.</p>
-  <a class="btn" href="#menu">EXPLORE OUR MENU</a>
-  <a class="btn-outline" href="#visit">FIND US</a>
- </div>
- <div class="hero-stamp">FRESH FOOD<br>HAPPY HEARTS<br>EST. WITH LOVE</div>
-</section>
-
-<div class="strip">
- <span>HOMEMADE GOODNESS</span>
- <span>CLASSIC AMERICAN FOOD</span>
- <span>LOCAL HOSPITALITY</span>
-</div>
-
-<section id="about">
- <div class="story">
-  <div class="story-img">
-   <img src="strawberry-shake.jpg" alt="Strawberry milkshake">
-  </div>
-  <div class="story-copy">
-   <div class="eyebrow">MORE THAN JUST A MEAL</div>
-   <h2>Your Neighborhood Cafe, Your Happy Place.</h2>
-   <p>There's something special about a place where good food meets a warm welcome. At The Lucky 7 Cafe, we're all about bringing people together over delicious, satisfying American favorites.</p>
-   <p>Whether you're stopping by for breakfast, grabbing lunch with friends, or treating yourself to a classic diner favorite, we're happy to have you at our table.</p>
-   <div class="signature">Come hungry. Leave happy. ❤️</div>
-  </div>
- </div>
-</section>
-
-<section class="menu-section" id="menu">
- <div class="section-head">
-  <div class="eyebrow">MADE TO MAKE YOU SMILE</div>
-  <h2>Something Delicious Is Waiting</h2>
-  <p>From breakfast classics to satisfying lunch favorites, discover the comfort food you love.</p>
- </div>
-
- <div class="menu-tabs">
-  <button class="tab active" onclick="filterMenu('all',this)">ALL FAVORITES</button>
-  <button class="tab" onclick="filterMenu('lunch',this)">LUNCH</button>
-  <button class="tab" onclick="filterMenu('breakfast',this)">BREAKFAST</button>
- </div>
-
- <div class="menu-grid" id="menuGrid">
-  
-  <article class="food-card" data-category="breakfast">
-   <img src="french-toast.jpg" alt="French toast breakfast">
-   <div class="food-info">
-    <h3>French Toast</h3>
-    <p>Golden, sweet and perfect for starting your morning right.</p>
-    <div class="food-bottom"><span class="price">PRICE</span><button class="add-btn" onclick="addItem('French Toast')">+ ADD</button></div>
-   </div>
-  </article>
-
-  <article class="food-card" data-category="breakfast">
-   <img src="waffle.jpg" alt="Belgian Waffle breakfast">
-   <div class="food-info">
-    <h3>Belgian Waffle</h3>
-    <p>Crispy outside, fluffy inside, served with warm syrup.</p>
-    <div class="food-bottom"><span class="price">PRICE</span><button class="add-btn" onclick="addItem('Belgian Waffle')">+ ADD</button></div>
-   </div>
-  </article>
-
-  <article class="food-card" data-category="lunch">
-   <img src="salad.jpg" alt="Apple Pecan Chicken Salad">
-   <div class="food-info">
-    <h3>Apple Pecan Salad</h3>
-    <p>Grilled chicken, crisp apples, pecans, and blue cheese over fresh greens.</p>
-    <div class="food-bottom"><span class="price">PRICE</span><button class="add-btn" onclick="addItem('Apple Pecan Salad')">+ ADD</button></div>
-   </div>
-  </article>
-
-  <article class="food-card" data-category="lunch">
-   <img src="milkshakes.jpg" alt="Hand-Spun Milkshakes">
-   <div class="food-info">
-    <h3>Hand-Spun Milkshakes</h3>
-    <p>Classic flavors made fresh. Oreo, Strawberry, and Cookie.</p>
-    <div class="food-bottom"><span class="price">PRICE</span><button class="add-btn" onclick="addItem('Hand-Spun Milkshakes')">+ ADD</button></div>
-   </div>
-  </article>
-
-  <article class="food-card" data-category="lunch">
-   <img src="sundae.jpg" alt="Hot Fudge Sundae">
-   <div class="food-info">
-    <h3>Hot Fudge Sundae</h3>
-    <p>Creamy vanilla ice cream topped with rich chocolate and sprinkles.</p>
-    <div class="food-bottom"><span class="price">PRICE</span><button class="add-btn" onclick="addItem('Hot Fudge Sundae')">+ ADD</button></div>
-   </div>
-  </article>
-
- </div>
- <p class="menu-note">Menu items and availability may vary. Please contact us for current prices and daily specials.</p>
-</section>
-
-<section class="special">
- <div class="special-copy">
-  <div class="eyebrow">YOUR NEXT FAVORITE MEAL</div>
-  <h2>Craving Something Good?</h2>
-  <p>Skip the scrolling and find your next favorite meal. Explore our menu and get in touch to arrange a convenient pickup.</p>
-  <a class="btn" href="#menu">SEE WHAT'S COOKING</a>
- </div>
-</section>
-
-<section class="reviews" id="reviews">
- <div class="section-head">
-  <div class="eyebrow">KIND WORDS FROM OUR GUESTS</div>
-  <h2>Made Better By You</h2>
-  <p>Good food is even better when shared with a great community.</p>
- </div>
- <div class="review-grid">
-  <div class="review">
-   <div class="stars">★★★★★</div>
-   <p>"A great local spot with delicious food and a welcoming atmosphere!"</p>
-   <small>— A HAPPY GUEST</small>
-  </div>
-  <div class="review">
-   <div class="stars">★★★★★</div>
-   <p>"Love finding a place that serves classic comfort food. Definitely worth a visit!"</p>
-   <small>— A HAPPY GUEST</small>
-  </div>
-  <div class="review">
-   <div class="stars">★★★★★</div>
-   <p>"Friendly hometown vibes and a menu full of favorites."</p>
-   <small>— A HAPPY GUEST</small>
-  </div>
- </div>
- <p class="menu-note">Sample review layout — replace with verified customer reviews before publishing.</p>
-</section>
-
-<section class="visit" id="visit">
- <div class="section-head">
-  <div class="eyebrow">WE CAN'T WAIT TO SEE YOU</div>
-  <h2>Come On In!</h2>
-  <p>Have a question, want to plan a visit, or need to check today's hours? We'd love to hear from you.</p>
- </div>
-
- <div class="visit-grid">
-  <div class="visit-card">
-   <h3>Find Your Lucky Spot</h3>
-   <div class="visit-row"><b>ADDRESS</b><span>418 Miller Ave<br>Shelbyville, IN 46176</span></div>
-   <div class="visit-row"><b>PHONE</b><a href="tel:+13176045085">(317) 604-5085</a></div>
-   <div class="visit-row"><b>HOURS</b><span>Please call us for today's opening hours.</span></div>
-   <p>Come visit us in Shelbyville and enjoy some good old-fashioned hometown hospitality.</p>
-   <a class="btn" href="https://www.google.com/maps/search/?api=1&query=418+Miller+Ave+Shelbyville+IN+46176" target="_blank">GET DIRECTIONS ↗</a>
-   <p><a href="https://www.facebook.com/thelucky7cafe" target="_blank">Visit us on Facebook ↗</a></p>
-  </div>
-
-  <div class="visit-card" id="reservation">
-   <h3>Request a Table</h3>
-   <p>Planning a visit? Send us a reservation request. We'll need to confirm availability by phone.</p>
-
-   <form class="contact-form" id="reservationForm">
-    <input required placeholder="Your name" id="guestName">
-    <input required type="tel" placeholder="Phone number" id="guestPhone">
-    <input required type="date" id="guestDate" lang="en-US" aria-label="Reservation date">
-    <select id="guestTime" required>
-     <option value="">Preferred time</option>
-     <option>Breakfast</option>
-     <option>Lunch</option>
-     <option>Other / Flexible</option>
-    </select>
-    <select id="guestCount">
-     <option value="1">1 guest</option>
-     <option value="2" selected>2 guests</option>
-     <option value="3">3 guests</option>
-     <option value="4">4 guests</option>
-     <option value="5">5 guests</option>
-     <option value="6+">6+ guests</option>
-    </select>
-    <textarea placeholder="Special requests (optional)" id="guestNotes"></textarea>
-    <button class="btn" type="submit">REQUEST A TABLE</button>
-    <div class="form-status" id="reservationStatus"></div>
-   </form>
-  </div>
- </div>
-</section>
+<div class="top-pattern"></div>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="#top" aria-label="Золотой кувшин — главная">
+<svg class="jug" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M23 13h18l3 8-2 5c7 5 10 12 10 20 0 6-7 10-21 10S10 52 10 46c0-8 4-15 11-20l-1-5 3-8Z" stroke="#e1bb55" stroke-width="2.2"/><path d="M23 14c1-5 17-5 18 0M20 24h24M16 40h36M21 49h22M25 29c2 3 12 3 14 0M25 55v4m14-4v4M10 34c-6 2-7 12 0 15m44-15c7 2 7 12 0 15" stroke="#e1bb55" stroke-width="1.7"/><path d="M28 34h8M32 29v15" stroke="#e1bb55" stroke-width="1.3"/></svg>
+<span><span class="brand-name">Золотой кувшин</span><span class="brand-sub">ресторан · Энгельс</span></span>
+</a>
+<nav class="nav"><a href="#booking">Бронирование</a><a href="#booking" data-mode="banquet">Банкеты</a><a href="https://zolotoikuvshin.ru/page21168127.html">Меню</a></nav>
+<a class="phone" href="tel:+79878258888">+7 (987) 825-88-88</a>
+</div></header>
+<main id="top">
+<section class="hero"><div class="hero-box"><div class="hero-copy"><div class="eyebrow">Ресторан «Золотой кувшин»</div><h1>Бронирование столов<br>и банкетов</h1><p>Выберите формат посещения, укажите дату и оставьте контакты. Администратор свяжется с вами, чтобы уточнить детали.</p><div class="actions"><a class="btn" href="#booking" data-mode="table">Забронировать столик →</a><a class="btn btn-outline" href="#booking" data-mode="banquet">Организовать банкет</a></div></div></div></section>
+<section class="section" id="booking"><div class="section-head"><div class="kicker">Бронирование</div><h2>Бронирование</h2><p>Выберите обычное посещение или банкет. После заявки администратор уточнит детали по телефону.</p></div>
+<div class="booking-shell"><div class="switcher" role="tablist" aria-label="Формат бронирования"><button id="tab-table" role="tab" aria-selected="true">Столик в ресторане</button><button id="tab-banquet" role="tab" aria-selected="false">Банкет / мероприятие</button></div>
+<form class="form-content" id="booking-form" novalidate>
+<section id="panel-table" role="tabpanel" aria-labelledby="tab-table"><div class="form-intro"><div><h3>Забронировать столик</h3><p>Укажите желаемые дату, время и количество гостей.</p></div><span class="step-label">Обычное посещение</span></div>
+<div class="grid">
+<div class="field"><label for="table-date">Дата посещения</label><input class="input" id="table-date" type="date" required></div>
+<div class="field"><label for="table-count">Количество гостей</label><input class="input" id="table-count" type="number" min="1" step="1" inputmode="numeric" required></div>
+<div class="field full"><span class="field-label">Желаемое время</span><div class="choice-row" id="table-times"><button type="button" class="choice" data-time="12:00">12:00</button><button type="button" class="choice" data-time="13:00">13:00</button><button type="button" class="choice" data-time="14:00">14:00</button><button type="button" class="choice" data-time="15:00">15:00</button><button type="button" class="choice" data-time="16:00">16:00</button><button type="button" class="choice" data-time="17:00">17:00</button><button type="button" class="choice" data-time="18:00">18:00</button><button type="button" class="choice" data-time="19:00">19:00</button><button type="button" class="choice" data-time="20:00">20:00</button><button type="button" class="choice" data-time="21:00">21:00</button><button type="button" class="choice" data-time="22:00">22:00</button></div><input id="table-time" type="hidden" required></div>
+<div class="field full"><label for="table-wishes">Пожелания <span style="font-weight:400;color:#8d8065">— необязательно</span></label><input class="input" id="table-wishes" type="text" placeholder="Например, столик у окна"></div>
+</div></section>
+<section id="panel-banquet" role="tabpanel" aria-labelledby="tab-banquet" hidden><div class="form-intro"><div><h3>Заявка на банкет</h3><p>Расскажите о мероприятии — обсудим подходящий формат и детали.</p></div><span class="step-label">Праздник и большая компания</span></div>
+<div class="grid">
+<div class="field"><label for="event-type">Какое мероприятие?</label><select id="event-type" required><option value="">Выберите формат</option><option>День рождения</option><option>Юбилей</option><option>Свадьба</option><option>Корпоратив</option><option>Семейный праздник</option><option>Другое</option></select></div>
+<div class="field"><label for="event-date">Предполагаемая дата</label><input class="input" id="event-date" type="date" required></div>
+<div class="field"><label for="event-count">Количество гостей</label><input class="input" id="event-count" type="number" min="1" step="1" inputmode="numeric" required></div>
+<div class="field"><label for="event-time">Время начала</label><select id="event-time"><option value="">Пока не определено</option><option>12:00–15:00</option><option>15:00–18:00</option><option>18:00–22:00</option><option>После 22:00</option></select></div>
+<div class="field full"><label for="event-wishes">Пожелания к мероприятию <span style="font-weight:400;color:#8d8065">— необязательно</span></label><textarea id="event-wishes" placeholder="Расскажите, что важно учесть при организации"></textarea></div>
+</div></section>
+<div class="divider"></div><div class="contacts-grid"><div class="field"><label for="guest-name">Ваше имя</label><input class="input" id="guest-name" type="text" autocomplete="name" placeholder="Как к вам обращаться?" required></div><div class="field"><label for="guest-phone">Номер телефона</label><input class="input" id="guest-phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></div></div>
+<div class="submit-row"><div class="secure-note">После отправки заявки администратор свяжется с вами, уточнит наличие мест и подтвердит бронирование.</div><button type="submit" class="btn" id="submit-button">Отправить заявку →</button></div><p class="consent">Демонстрационный макет: заявка не отправляется в ресторан. Для запуска требуется подключение формы к системе приёма заявок.</p><div class="success" id="success-message" role="status" aria-live="polite"></div>
+</form></div></section>
 </main>
-
-<footer>
- <div class="footer-grid">
-  <div>
-   <h3>The Lucky 7 Cafe</h3>
-   <p>Good food. Lucky moments. Your neighborhood spot for classic American comfort food in Shelbyville, Indiana.</p>
-  </div>
-  <div>
-   <h3>Explore</h3>
-   <p>
-    <a href="#home">Home</a><br>
-    <a href="#about">Our Story</a><br>
-    <a href="#menu">Our Menu</a><br>
-    <a href="#reviews">Reviews</a>
-   </p>
-  </div>
-  <div>
-   <h3>Say Hello</h3>
-   <p>
-    418 Miller Ave<br>Shelbyville, IN 46176<br>
-    <a href="tel:+13176045085">(317) 604-5085</a><br>
-    <a href="https://www.facebook.com/thelucky7cafe" target="_blank">Facebook ↗</a>
-   </p>
-  </div>
- </div>
- <div class="copyright">© 2026 THE LUCKY 7 CAFE · MADE WITH LOVE AND A LITTLE LUCK.</div>
-</footer>
-
-<button class="cart" onclick="openCart()">🛍 PICKUP ORDER <span class="cart-count" id="cartCount">0</span></button>
-
-<div class="modal" id="cartModal">
- <div class="modal-box">
-  <div class="modal-head">
-   <h2>Your Order</h2>
-   <button class="close" onclick="closeCart()">×</button>
-  </div>
-  <div id="cartItems"><p>Your basket is waiting for something delicious!</p></div>
-  <p style="font-size:12px;color:#746b60">Prices and availability need to be confirmed by the cafe.</p>
-
-  <form class="contact-form" id="orderForm">
-   <input id="orderName" required placeholder="Your name">
-   <input id="orderPhone" required type="tel" placeholder="Your phone number">
-   <select id="pickupTime" required>
-    <option value="">Preferred pickup time</option>
-    <option>As soon as possible</option>
-    <option>In 30 minutes</option>
-    <option>In 1 hour</option>
-    <option>I'll arrange by phone</option>
-   </select>
-   <textarea id="orderNotes" placeholder="Special instructions"></textarea>
-   <button class="btn" type="submit">PREPARE MY PICKUP REQUEST</button>
-   <div class="form-status" id="orderStatus"></div>
-  </form>
-  <p style="font-size:12px"><a href="tel:+13176045085">Prefer to order by phone? Call (317) 604-5085</a></p>
- </div>
-</div>
-
+<footer class="footer"><div class="footer-inner"><div><div class="brand-name">Золотой кувшин</div><small>Ресторан · бронирование столов и банкетов</small></div><div><a href="tel:+79878258888">+7 (987) 825-88-88</a><br><small>ПН–ЧТ, ВС: 12:00–24:00 · ПТ–СБ: 12:00–01:00</small></div></div></footer>
+<nav class="mobile-bar" aria-label="Быстрая навигация"><a href="#booking" data-mode="table" class="active"><svg viewBox="0 0 24 24"><path d="M4 10h16M6 10V6h12v4M7 10v9M17 10v9M4 19h16"/></svg><span>Столик</span></a><a href="#booking" data-mode="banquet"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1.5 11h-13L4 8Z"/><path d="M8 8V5h8v3M9 12h6M12 12v4"/></svg><span>Банкет</span></a><a href="tel:+79878258888"><svg viewBox="0 0 24 24"><path d="M7 3h3l2 5-2 2c1.2 2.3 2.7 3.8 5 5l2-2 5 2v3c0 1.1-.9 2-2 2C11 20 4 13 4 5c0-1.1.9-2 2-2h1Z"/></svg><span>Позвонить</span></a></nav>
 <script>
-let basket=[];
-
-function addItem(name){
- basket.push(name);
- updateCart();
-}
-
-function updateCart(){
- document.getElementById('cartCount').textContent=basket.length;
- const container=document.getElementById('cartItems');
-
- if(!basket.length){
-  container.innerHTML='<p>Your basket is waiting for something delicious!</p>';
-  return;
- }
-
- container.innerHTML=basket.map((item,i)=>`
-  <div class="cart-line">
-   <span>${item}</span>
-   <button onclick="removeItem(${i})">REMOVE ×</button>
-  </div>
- `).join('');
-}
-
-function removeItem(i){
- basket.splice(i,1);
- updateCart();
-}
-
-function openCart(){
- document.getElementById('cartModal').classList.add('open');
-}
-
-function closeCart(){
- document.getElementById('cartModal').classList.remove('open');
-}
-
-document.getElementById('cartModal').addEventListener('click',e=>{
- if(e.target.id==='cartModal')closeCart();
+(()=>{
+const tabTable=document.getElementById('tab-table'),tabBanquet=document.getElementById('tab-banquet'),panelTable=document.getElementById('panel-table'),panelBanquet=document.getElementById('panel-banquet'),success=document.getElementById('success-message');let mode='table';
+function setMode(m){mode=m==='banquet'?'banquet':'table';const t=mode==='table';tabTable.setAttribute('aria-selected',String(t));tabBanquet.setAttribute('aria-selected',String(!t));panelTable.hidden=!t;panelBanquet.hidden=t;document.getElementById('submit-button').textContent=t?'Отправить заявку →':'Отправить заявку на банкет →';success.classList.remove('show');document.querySelectorAll('.mobile-bar [data-mode]').forEach(a=>a.classList.toggle('active',a.dataset.mode===mode));}
+tabTable.addEventListener('click',()=>setMode('table'));tabBanquet.addEventListener('click',()=>setMode('banquet'));document.querySelectorAll('[data-mode]').forEach(a=>a.addEventListener('click',()=>setMode(a.dataset.mode)));
+document.querySelectorAll('#table-times .choice').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#table-times .choice').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('table-time').value=b.dataset.time;}));
+const today=new Date(),localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);['table-date','event-date'].forEach(id=>{const el=document.getElementById(id);el.min=localToday;el.value=localToday;});
+function normalizeCount(el,min,max){el.addEventListener('input',()=>{el.value=el.value.replace(/[^0-9]/g,'').slice(0,3);if(el.value!==''&&Number(el.value)>max)el.value=String(max);});el.addEventListener('blur',()=>{if(el.value==='')return;let n=Number(el.value);if(!Number.isInteger(n)||n<min)n=min;if(n>max)n=max;el.value=String(n);});}
+normalizeCount(document.getElementById('table-count'),1,30);normalizeCount(document.getElementById('event-count'),2,100);
+const phone=document.getElementById('guest-phone');phone.addEventListener('input',()=>{phone.value=phone.value.replace(/[^\d+()\- ]/g,'').slice(0,22);});
+document.getElementById('booking-form').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('guest-name').value.trim(),tel=phone.value.trim(),date=document.getElementById(mode==='table'?'table-date':'event-date').value,count=Number(document.getElementById(mode==='table'?'table-count':'event-count').value);if(!name||!tel||!date){alert('Заполните имя, телефон и дату.');return;}if(mode==='table'&&(!Number.isInteger(count)||count<1||count>30)){alert('Укажите от 1 до 30 гостей.');return;}if(mode==='table'&&!document.getElementById('table-time').value){alert('Выберите желаемое время.');return;}if(mode==='banquet'){if(!document.getElementById('event-type').value){alert('Выберите формат мероприятия.');return;}if(!Number.isInteger(count)||count<1){alert('Укажите количество гостей — не менее 1.');return;}}
+const summary=mode==='table'?`Столик: ${count} гостей, ${date}, ${document.getElementById('table-time').value}.`:`Банкет: ${document.getElementById('event-type').value}, ${count} гостей, ${date}.`;success.innerHTML='<strong>Заявка заполнена!</strong><br>'+summary+' Спасибо, '+name+'. Это демонстрация — заявка пока не отправлена в ресторан.';success.classList.add('show');success.scrollIntoView({behavior:'smooth',block:'nearest'});
 });
-
-function filterMenu(category,button){
- document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
- button.classList.add('active');
-
- document.querySelectorAll('.food-card').forEach(card=>{
-  // ИСПРАВЛЕНИЕ: Используем 'flex' вместо 'block', чтобы не ломать верстку
-  card.style.display=
-   category==='all'||card.dataset.category===category?'flex':'none';
- });
-}
-
-const dateInput=document.getElementById('guestDate');
-dateInput.min=new Date().toLocaleDateString('en-CA');
-
-document.getElementById('reservationForm').addEventListener('submit',e=>{
- e.preventDefault();
-
- const name=document.getElementById('guestName').value;
- const phone=document.getElementById('guestPhone').value;
- const date=document.getElementById('guestDate').value;
- const time=document.getElementById('guestTime').value;
- const guests=document.getElementById('guestCount').value;
- const notes=document.getElementById('guestNotes').value;
-
- const message=`Hello The Lucky 7 Cafe! I'd like to request a table.
-
-Name: ${name}
-Phone: ${phone}
-Date: ${date}
-Time: ${time}
-Guests: ${guests}
-Notes: ${notes}`;
-
- document.getElementById('reservationStatus').textContent=
- 'Opening your messaging app. Please send the request and wait for confirmation from the cafe.';
-
- window.location.href='sms:+13176045085?body='+encodeURIComponent(message);
-});
-
-document.getElementById('orderForm').addEventListener('submit',e=>{
- e.preventDefault();
-
- if(!basket.length){
-  document.getElementById('orderStatus').textContent=
-  'Please add at least one menu item first.';
-  return;
- }
-
- const message=`Hello The Lucky 7 Cafe! I'd like to request a pickup order.
-
-Name: ${document.getElementById('orderName').value}
-Phone: ${document.getElementById('orderPhone').value}
-Items: ${basket.join(', ')}
-Pickup: ${document.getElementById('pickupTime').value}
-Notes: ${document.getElementById('orderNotes').value}`;
-
- document.getElementById('orderStatus').textContent=
- 'Opening your messaging app. Please send your request and call the cafe to confirm prices and pickup time.';
-
- window.location.href='sms:+13176045085?body='+encodeURIComponent(message);
-});
-
-document.querySelectorAll('nav a').forEach(link=>{
- link.addEventListener('click',()=>{
-  document.querySelector('nav').classList.remove('show');
- });
-});
+})();
 </script>
-</body>
-</html>
+</body></html>
